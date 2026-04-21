@@ -1,6 +1,12 @@
 # Das Facade Pattern - Unterrichtseinheit
 
-- Von Adrian Scholand und Tobias Hopp
+- **Von:** *Adrian Scholand* und *Tobias Hopp*
+- **Datum:** *22.04.2026*
+- Repository klonen
+
+  ```sh
+  git clone https://git.dateien.org/ITA241/facade-pattern.git
+  ```
 
 ## Was ist das Facade Pattern?
 
@@ -78,23 +84,7 @@ dotnet run
 
 ## Die Struktur
 
-```mermaid
-graph TB
-    Client[Client / Program]
-    Facade["Facade<br/>(HomeTheaterFacade)"]
-    Projector[Projektor]
-    SoundSystem[SoundSystem]
-    Streaming[StreamingDevice]
-    Client -->|" WatchMovie() "| Facade
-    Facade -->|" TurnOn() "| Projector
-    Facade -->|" SetInput() "| Projector
-    Facade -->|" TurnOn() "| SoundSystem
-    Facade -->|" SetVolume() "| SoundSystem
-    Facade -->|" TurnOn() "| Streaming
-    Facade -->|" PlayApp() "| Streaming
-    style Client fill: #f3e5f5
-    style Facade fill: #e1f5fe
-```
+![Home Theater Example Class Diagram](docs/example_class-diagram.drawio.svg)
 
 - **Client**: Nutzt nur die Fassade, kennt die Einzelteile nicht
 - **Facade**: Bietet einfache Methoden, koordiniert alle Subsysteme
