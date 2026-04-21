@@ -19,18 +19,29 @@ nur diesen Eingang kennen und nicht alle Einzelteile.
 
 ```
 facade-pattern/
-├── Program.cs              # Hauptprogramm mit Erklärung
-├── Subsystems/            # Die Einzelteile (Projektor, Sound, Streaming)
-│   ├── Projector.cs
-│   ├── SoundSystem.cs
-│   └── StreamingDevice.cs
-├── Facade/                # Die Fassade
-│   └── HomeTheaterFacade.cs
-├── Uebung/                # Übung für Schüler
-│   ├── Aufgabenstellung.md
+├── README.md
+├── .gitignore
+│
+├── Example/                        # Funktionierendes Beispiel (Home Theater)
+│   ├── FacadePattern.csproj
 │   ├── Program.cs
-│   ├── Subsystems/        # Subsysteme mit TODO-Aufgaben
-│   └── Facade/           # Restaurant-Fassade (fertig)
+│   ├── Facade/
+│   │   └── HomeTheaterFacade.cs
+│   └── Subsystems/
+│       ├── Projector.cs
+│       ├── SoundSystem.cs
+│       └── StreamingDevice.cs
+│
+└── Uebung/                        # Übung für Schüler (Restaurant)
+    ├── BestellSystem.csproj
+    ├── Aufgabenstellung.md
+    ├── Program.cs
+    ├── Facade/
+    │   └── RestaurantFacade.cs
+    └── Subsystems/
+        ├── Kitchen.cs
+        ├── Inventory.cs
+        └── CashRegister.cs
 ```
 
 ## Das Home Theater Beispiel
@@ -57,6 +68,13 @@ homeTheater.WatchMovie("Netflix");
 ```
 
 Die Fassade kümmert sich um alle 6 Schritte!
+
+### Beispiel ausführen
+
+```bash
+cd Example
+dotnet run
+```
 
 ## Die Struktur
 

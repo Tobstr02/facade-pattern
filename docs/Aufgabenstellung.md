@@ -28,6 +28,9 @@ Wenn du keinen Kellner hättest, müsstest du selbst:
 Du sagst einfach: `restaurantFacade.OrderDinner("Pizza")`
 → **1 Schritt** und der Kellner kümmert sich um alles!
 
+
+-----
+
 ## Deine Aufgabe
 
 Du bekommst den Code, aber einige Methoden sind **leer**.
