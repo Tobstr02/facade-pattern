@@ -1,0 +1,59 @@
+# .NET 8.0 / .NET Core / .NET SDK
+bin/
+obj/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.log
+
+# JetBrains / Rider
+.idea/
+*.resharper
+*.DotSettings.user
+[Rr]ecordings/
+*.riderDiskIndexCaches
+
+# Visual Studio / VS
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.suo.user
+*.cache
+*.dbmdl
+*.jfm
+*.pfx
+*.publishsettings
+node_modules/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# JetBrains TeamCity
+[Tt]eam[Cc]ity[Bb]uild/
