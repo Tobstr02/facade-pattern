@@ -31,19 +31,21 @@ public class RestaurantFacade
         Console.WriteLine();
         Console.WriteLine($"=== Gast bestellt: {dish} ===");
 
-        // Schritt 1: Lager prüfen 
-        _inventory.CheckStock(dish);
+        // Schritt 1: Lager prüfen
+        // TODO: Hier Inventory CheckStock aufrufen
+
 
         // Schritt 2: Küche informieren und kochen lassen
-        _kitchen.PrepareDish(dish);
-        _kitchen.NotifyDishReady(dish);
+        // TODO: Das Gericht vorbereiten und informieren, dass es fertig ist
+
 
         // Schritt 3: Zutaten aus Lager verwenden
-        _inventory.UseIngredients(dish);
+        // TODO: Die Zutaten aus dem Lager nutzen für das Gericht
+
 
         // Schritt 4: Preis berechnen und Beleg drucken
-        _cashRegister.CalculatePrice(dish);
-        _cashRegister.PrintReceipt(dish);
+        // TODO: Den Preis für das Gericht berechnen, sowie den Beleg für das Gericht drucken
+
 
         Console.WriteLine($"=== {dish} wurde bestellt! ===");
         Console.WriteLine();
