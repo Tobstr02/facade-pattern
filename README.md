@@ -22,7 +22,7 @@ facade-pattern/
 ├── README.md
 ├── .gitignore
 │
-├── Example/                        # Funktionierendes Beispiel (Home Theater)
+├── Example/                        # ✅ Gutes Beispiel (Home Theater)
 │   ├── FacadePattern.csproj
 │   ├── Program.cs
 │   ├── Facade/
@@ -32,12 +32,28 @@ facade-pattern/
 │       ├── SoundSystem.cs
 │       └── StreamingDevice.cs
 │
-└── Uebung/                        # Übung für Schüler (Restaurant)
+├── BadExample/                     # ❌ Schlechtes Beispiel (zum Vergleich)
+│   ├── BadExample.csproj
+│   ├── Program.cs
+│   ├── BadHomeTheaterFacade.cs     # God Class mit allen Problemen
+│   └── Subsystems.cs
+│
+└── Uebung/                        # 📝 Übung für Schüler (Restaurant)
     ├── BestellSystem.csproj
     ├── Aufgabenstellung.md
     ├── Program.cs
     ├── Facade/
-    │   └── RestaurantFacade.cs
+    │   └── RestaurantFacade.cs       # ⚠️ MIT TODOs - Schüler füllen aus
+    └── Subsystems/
+        ├── Kitchen.cs
+        ├── Inventory.cs
+        └── CashRegister.cs
+
+└── Musterloesung/                  # ✅ Fertige Lösung (für Lehrer)
+    ├── BestellSystem.csproj
+    ├── Program.cs
+    ├── Facade/
+    │   └── RestaurantFacade.cs     # ✅ TODOs ausgefüllt
     └── Subsystems/
         ├── Kitchen.cs
         ├── Inventory.cs
@@ -149,6 +165,23 @@ Zuerst gibt es **Kompilierungsfehler** – die TODOs müssen erst ausgefüllt we
 |-----------------|----------------------------------------------------------|
 | **Abstraktion** | Es kann eine zusätzliche Schicht bedeuten                |
 | **God Class**   | Wenn die Fassade zu viel macht, wird sie unübersichtlich |
+
+## Schlechtes Beispiel zum Vergleich
+
+Im Ordner `BadExample/` findest du ein **schlechtes** Facade Pattern. Es zeigt:
+
+- **God Class**: Die Fassade macht zu viel (Licht, Leinwand, Audio, Video, Streaming, DB, E-Mail)
+- **Keine Dependency Injection**: Abhängigkeiten werden selbst erstellt (`new DatabaseConnection()`)
+- **Keine echte Vereinfachung**: Für jede Kleinigkeit braucht man eine neue Methode
+- **Inkonsistente API**: `StartMovie()` macht 20 verschiedene Dinge
+- **Direkter Zugriff**: `GetStreamingService()` gibt interne Subsysteme preis
+
+```bash
+cd BadExample
+dotnet run
+```
+
+Vergleiche es mit dem guten Beispiel in `Example/`!
 
 ## Wann verwendet man das Facade Pattern?
 
