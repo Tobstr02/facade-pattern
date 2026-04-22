@@ -21,6 +21,49 @@ du nicht jeden Raum einzeln kennen – du gehst einfach durch den **Haupteingang
 Genau so funktioniert das Facade Pattern: Die "Fassade" ist der **Eingang** zu einem komplexen System. Der Client muss
 nur diesen Eingang kennen und nicht alle Einzelteile.
 
+## Vorteile des Facade Patterns
+
+| Vorteil               | Erklärung                                            |
+|-----------------------|------------------------------------------------------|
+| **Einfachheit**       | Der Client braucht nur eine Methode aufzurufen       |
+| **Übersichtlichkeit** | Der Client-Code ist sauber und lesbar                |
+| **Wartbarkeit**       | Änderungen an Subsystemen betreffen nicht den Client |
+| **Entkopplung**       | Der Client ist nicht von den Subsystemen abhängig    |
+
+## Nachteile
+
+| Nachteil        | Erklärung                                                |
+|-----------------|----------------------------------------------------------|
+| **Abstraktion** | Es kann eine zusätzliche Schicht bedeuten                |
+| **God Class**   | Wenn die Fassade zu viel macht, wird sie unübersichtlich |
+
+## Wann verwendet man das Facade Pattern?
+
+1. Wenn du ein **komplexes System** hast, das viele Einzelteile enthält
+2. Wenn Clients nur eine **einfache Schnittstelle** brauchen
+3. Wenn du die **Komplexität verstecken** willst
+4. Wenn du das System **leichter nutzbar** machen willst
+
+## Dependency Injection
+
+Ein wichtiges Konzept im Facade Pattern ist die **Dependency Injection**. Die Fassade bekommt ihre Subsysteme nicht
+selbst erstellt, sondern **übergeben**:
+
+```csharp
+public HomeTheaterFacade(Projector projector, SoundSystem soundSystem, StreamingDevice streamingDevice)
+{
+    _projector = projector;
+    _soundSystem = soundSystem;
+    _streamingDevice = streamingDevice;
+}
+```
+
+Das hat Vorteile:
+
+- Die Subsysteme können leicht ausgetauscht werden
+- Die Fassade kann einfach getestet werden
+- Die Abhängigkeiten sind klar sichtbar
+
 ## Projekt-Struktur
 
 ```
@@ -123,46 +166,3 @@ dotnet run
 ```
 
 Zuerst gibt es **Kompilierungsfehler** – die TODOs müssen erst ausgefüllt werden.
-
-## Vorteile des Facade Patterns
-
-| Vorteil               | Erklärung                                            |
-|-----------------------|------------------------------------------------------|
-| **Einfachheit**       | Der Client braucht nur eine Methode aufzurufen       |
-| **Übersichtlichkeit** | Der Client-Code ist sauber und lesbar                |
-| **Wartbarkeit**       | Änderungen an Subsystemen betreffen nicht den Client |
-| **Entkopplung**       | Der Client ist nicht von den Subsystemen abhängig    |
-
-## Nachteile
-
-| Nachteil        | Erklärung                                                |
-|-----------------|----------------------------------------------------------|
-| **Abstraktion** | Es kann eine zusätzliche Schicht bedeuten                |
-| **God Class**   | Wenn die Fassade zu viel macht, wird sie unübersichtlich |
-
-## Wann verwendet man das Facade Pattern?
-
-1. Wenn du ein **komplexes System** hast, das viele Einzelteile enthält
-2. Wenn Clients nur eine **einfache Schnittstelle** brauchen
-3. Wenn du die **Komplexität verstecken** willst
-4. Wenn du das System **leichter nutzbar** machen willst
-
-## Dependency Injection
-
-Ein wichtiges Konzept im Facade Pattern ist die **Dependency Injection**. Die Fassade bekommt ihre Subsysteme nicht
-selbst erstellt, sondern **übergeben**:
-
-```csharp
-public HomeTheaterFacade(Projector projector, SoundSystem soundSystem, StreamingDevice streamingDevice)
-{
-    _projector = projector;
-    _soundSystem = soundSystem;
-    _streamingDevice = streamingDevice;
-}
-```
-
-Das hat Vorteile:
-
-- Die Subsysteme können leicht ausgetauscht werden
-- Die Fassade kann einfach getestet werden
-- Die Abhängigkeiten sind klar sichtbar
